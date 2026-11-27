@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Gestión{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="{% url 'inicio' %}">MiSistema</a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'panel' %}">Panel Privado</a>
+            <a href="{% url 'reportes' %}">Reportes</a>
+        </nav>
+
+        <div class="nav-auth">
+            {% if user.is_authenticated %}
+                <span class="user-badge">
+                    <span class="status-dot"></span>
+                    Activo: <strong>{{ user.username }}</strong>
+                </span>
+                <!-- En Django moderno, el logout debe hacerse mediante POST por seguridad -->
+                <form action="{% url 'logout' %}" method="post" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-logout">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-secondary">Iniciar sesión</a>
+                <a href="{% url 'registro' %}" class="btn btn-primary">Registrarse</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MiSistema Django — Control de Acceso y Sesiones</p>
+    </footer>
+
+</body>
+</html>

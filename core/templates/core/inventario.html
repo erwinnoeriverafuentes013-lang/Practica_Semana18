@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inventario en Bodega - TechStore{% endblock %}
+
+{% block content %}
+<div class="protected-box">
+    <span class="badge-private">Área Privada • Bodega</span>
+    <h1>Control de Inventario</h1>
+    <p>Vista exclusiva para personal autorizado. Sesión activa de: <strong>{{ user.username }}</strong>.</p>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Stock</th>
+                <th>Costo Bodega</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventario %}
+            <tr>
+                <td><code>{{ item.codigo }}</code></td>
+                <td><strong>{{ item.producto }}</strong></td>
+                <td>{{ item.stock }} uds.</td>
+                <td>{{ item.costo }}</td>
+                <td>
+                    {% if item.estado == 'Óptimo' %}
+                        <span class="status-ok">{{ item.estado }}</span>
+                    {% elif item.estado == 'Stock Bajo' %}
+                        <span class="status-warn">{{ item.estado }}</span>
+                    {% else %}
+                        <span class="status-bad">{{ item.estado }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

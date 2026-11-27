@@ -1,0 +1,64 @@
+{% extends 'core/base.html' %}
+
+{% block title %}TechStore SV - Inicio{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>TechStore SV — Portal y Gestión</h1>
+    <p>
+        Consulta nuestro catálogo público de equipos tecnológicos o inicia sesión para administrar
+        el inventario en bodega y los reportes financieros.
+    </p>
+
+    <div class="cards-grid">
+        <div class="card">
+            <h3>1. Control de Inventario</h3>
+            <p>Revisa existencias en bodega, costos unitarios y alertas de reposición. <strong>(Requiere sesión)</strong></p>
+            <a href="{% url 'panel' %}" class="btn btn-primary">Gestionar Inventario →</a>
+        </div>
+
+        <div class="card">
+            <h3>2. Reportes de Ventas</h3>
+            <p>Visualiza ingresos mensuales, facturas emitidas y métricas financieras. <strong>(Requiere sesión)</strong></p>
+            <a href="{% url 'reportes' %}" class="btn btn-primary">Ver Reportes →</a>
+        </div>
+
+        <div class="card">
+            <h3>3. Administración de Cuentas</h3>
+            <p>Panel nativo de Django para gestionar usuarios, contraseñas y permisos.</p>
+            <a href="/admin/" class="btn btn-secondary">Panel Admin →</a>
+        </div>
+    </div>
+
+    <div class="protected-box" style="margin-top: 2.5rem;">
+        <h2>Catálogo Público Disponible</h2>
+        <p>Esta tabla es visible para cualquier visitante sin necesidad de iniciar sesión.</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio Público</th>
+                    <th>Disponibilidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in productos %}
+                <tr>
+                    <td><strong>{{ item.nombre }}</strong></td>
+                    <td>{{ item.categoria }}</td>
+                    <td>{{ item.precio }}</td>
+                    <td>
+                        {% if item.disponible %}
+                            <span class="status-ok">En tienda</span>
+                        {% else %}
+                            <span class="status-bad">Agotado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

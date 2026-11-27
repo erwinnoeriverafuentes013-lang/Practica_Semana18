@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Iniciar Sesión - MiSistema{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Iniciar Sesión</h2>
+        <p class="auth-subtitle">Ingresa tus credenciales para acceder a las áreas protegidas.</p>
+
+        {% if next %}
+            <div class="alert alert-info">
+                Debes iniciar sesión para acceder a la sección solicitada.
+            </div>
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="alert alert-error">
+                Usuario o contraseña incorrectos. Inténtalo de nuevo.
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_username">Usuario</label>
+                <input type="text" name="username" id="id_username" required autofocus placeholder="Tu nombre de usuario">
+            </div>
+
+            <div class="form-group">
+                <label for="id_password">Contraseña</label>
+                <input type="password" name="password" id="id_password" required placeholder="••••••••">
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+            
+            <button type="submit" class="btn btn-primary btn-block">Entrar al Sistema</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

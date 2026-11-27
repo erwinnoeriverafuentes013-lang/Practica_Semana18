@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Reportes de Ventas - TechStore{% endblock %}
+
+{% block content %}
+<div class="protected-box">
+    <span class="badge-private">Área Privada • Finanzas</span>
+    <h1>Reporte Financiero y Ventas</h1>
+    <p>Información confidencial consultada por: <strong>{{ user.username }}</strong>.</p>
+
+    <div class="cards-grid" style="margin-bottom: 2rem;">
+        <div class="session-info">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">INGRESOS DEL MES</span>
+            <h2 style="color: var(--success); margin-top: 0.3rem;">{{ ingresos_mes }}</h2>
+        </div>
+        <div class="session-info">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">VENTAS REALIZADAS</span>
+            <h2 style="margin-top: 0.3rem;">{{ ventas_totales }} pedidos</h2>
+        </div>
+        <div class="session-info">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">MÁS VENDIDO</span>
+            <h3 style="margin-top: 0.4rem;">{{ producto_estrella }}</h3>
+        </div>
+    </div>
+
+    <h3>Últimas Facturas Emitidas</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>N° Factura</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in ventas %}
+            <tr>
+                <td><strong>{{ v.factura }}</strong></td>
+                <td>{{ v.cliente }}</td>
+                <td>{{ v.total }}</td>
+                <td>{{ v.fecha }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
